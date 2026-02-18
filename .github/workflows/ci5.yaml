@@ -1,0 +1,21 @@
+name: 5 - Memoria Inteligente (Caching)
+
+on:
+  push:
+
+jobs:
+  test-con-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 y Caché de Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+          cache: 'maven'
+
+      - name: Ejecutar tests en Modo Batch
+        run: mvn clean test -B

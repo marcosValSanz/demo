@@ -1,0 +1,22 @@
+name: 2 - El Filtro de Desarrollo
+
+on:
+  push:
+    branches:
+      - 'feature-dev'
+
+jobs:
+  compilar-y-testear:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+
+      - name: Ejecutar compilación y tests
+        run: mvn test

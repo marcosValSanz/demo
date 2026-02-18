@@ -1,0 +1,28 @@
+name: 6 - Evidencias en caso de Desastre
+
+on:
+  push:
+
+jobs:
+  test-y-reportes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 con caché
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+          cache: 'maven'
+
+      - name: Ejecutar tests
+        run: mvn clean test -B
+
+      - name: Subir reportes Surefire si fallan los tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/

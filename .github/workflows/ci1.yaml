@@ -1,0 +1,20 @@
+name: 1 - El Vigilante Universal
+
+on:
+  push:
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar entorno Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+
+      - name: Comprobar que el proyecto compila
+        run: mvn compile

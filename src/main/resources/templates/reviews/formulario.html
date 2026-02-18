@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+    <nav th:replace="~{layout :: navbar}"></nav>
+    <div class="container mt-4">
+        <div class="card shadow p-4 border-0">
+            <h2 class="text-primary mb-4" th:text="${review.id == null ? 'Nueva Review' : 'Editar Review'}"></h2>
+            <form th:action="@{/reviews/guardar}" th:object="${review}" method="post">
+                <input type="hidden" th:field="*{id}">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Cliente</label>
+                    <select th:field="*{cliente}" class="form-select" required>
+                        <option th:each="c : ${listaClientes}" 
+                                th:value="${c.id}" 
+                                th:text="${c.nombre}"></option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Descripción de la experiencia</label>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="3" required></textarea> 
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Valoración (1 a 5 estrellas)</label> [cite: 22, 38]
+                    <input type="number" th:field="*{valoracion}" class="form-control" min="1" max="5" required>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Guardar Review</button>
+                    <a href="/reviews" class="btn btn-outline-secondary">Volver</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

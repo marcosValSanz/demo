@@ -1,0 +1,20 @@
+name: 3 - El Estándar Java 21
+
+on:
+  push:
+
+jobs:
+  validar-java:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Forzar uso de Java 21 (Distribución Zulu)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+
+      - name: Compilar proyecto con la versión exigida
+        run: mvn compile

@@ -1,0 +1,21 @@
+name: 8 - Escaneo de Vulnerabilidades (SecOps)
+
+on:
+  push:
+
+jobs:
+  analisis-seguridad:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 con caché
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+          cache: 'maven'
+
+      - name: Ejecutar OWASP Dependency-Check
+        run: mvn org.owasp:dependency-check-maven:check -B

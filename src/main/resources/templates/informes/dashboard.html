@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{layout :: head}"></head>
+<body class="bg-light">
+
+    <nav th:replace="~{layout :: navbar}"></nav>
+
+    <div class="container py-4">
+        <header class="pb-3 mb-4 border-bottom">
+            <h1 class="display-5 fw-bold text-dark">Panel de Control: Aura Reviews</h1>
+        </header>
+
+        <div class="row g-4">
+            
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold mb-3">Distribución por Género</h5>
+                        <canvas id="chartGenero"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold mb-3">Calificaciones (1 a 5 estrellas)</h5>
+                        <canvas id="chartStars"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold mb-3">Clientes por Franjas de Edad</h5>
+                        <canvas id="chartEdad"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold mb-3">Análisis de Intolerancias</h5>
+                        <p class="text-muted small">Este gráfico permite prever la necesidad de platos especiales.</p>
+                        <canvas id="chartLibre"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer th:replace="~{layout :: footer}"></footer>
+    <div th:replace="~{layout :: scripts}"></div>
+
+    <script th:inline="javascript">
+        const dataGenero = /*[[${generosData}]]*/ [0, 0, 0]; 
+        const dataStars = /*[[${estrellasData}]]*/ [0, 0, 0, 0, 0];
+        const dataEdades = /*[[${edadesData}]]*/ [0, 0, 0, 0];
+        const dataIntolerancia = /*[[${intoleranciaData}]]*/ [0, 0];
+
+        new Chart(document.getElementById('chartGenero'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Hombre', 'Mujer', 'Otro'],
+                datasets: [{
+                    data: dataGenero,
+                    backgroundColor: ['#0d6efd', '#dc3545', '#ffc107']
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('chartStars'), {
+            type: 'bar',
+            data: {
+                labels: ['1★', '2★', '3★', '4★', '5★'],
+                datasets: [{
+                    label: 'Número de Reviews',
+                    data: dataStars,
+                    backgroundColor: '#6f42c1'
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true } } }
+        });
+
+        new Chart(document.getElementById('chartEdad'), {
+            type: 'bar',
+            data: {
+                labels: ['0-15', '16-24', '25-35', '36+'],
+                datasets: [{
+                    label: 'Cantidad de Clientes',
+                    data: dataEdades,
+                    backgroundColor: '#198754'
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('chartLibre'), {
+            type: 'pie',
+            data: {
+                labels: ['Con Intolerancia', 'Sin Intolerancia'],
+                datasets: [{
+                    data: dataIntolerancia,
+                    backgroundColor: ['#fd7e14', '#0dcaf0']
+                }]
+            }
+        });
+        /*]]>*/
+    </script>
+</body>
+</html>
