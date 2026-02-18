@@ -3,7 +3,7 @@ name: CD 2 - El Almacén de Ejecutables
 on:
   push:
     branches:
-      - main # O master, dependiendo de tu rama principal
+      - main
 
 jobs:
   empaquetar-war:

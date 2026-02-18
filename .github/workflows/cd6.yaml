@@ -28,4 +28,4 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           source: "target/*.war"
-          target: "/var/www/mi-app" # Carpeta de destino en el servidor
+          target: "/var/www/mi-app"

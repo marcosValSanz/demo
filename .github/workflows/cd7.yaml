@@ -2,13 +2,12 @@ name: CD 7 - Flujos Encadenados (Dependencies)
 
 on:
   workflow_run:
-    workflows: ["4 - Limpieza y Silencio (Modo Batch)"] # Aquí pones el nombre exacto de tu flujo de CI principal
+    workflows: ["4 - Limpieza y Silencio (Modo Batch)"]
     types: 
       - completed
 
 jobs:
   despliegue-seguro:
-    # Esta condición es la clave: solo ejecuta si el CI anterior pasó en verde
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:

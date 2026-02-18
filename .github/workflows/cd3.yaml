@@ -3,7 +3,7 @@ name: CD 3 - Publicación de Versiones Oficiales (Releases)
 on:
   push:
     tags:
-      - 'v*' # Solo reacciona a tags que empiecen por "v"
+      - 'v*'
 
 jobs:
   crear-release:
