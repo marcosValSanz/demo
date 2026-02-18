@@ -1,0 +1,22 @@
+name: CD 8 - El Guardián de Secretos
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  despliegue-con-bd:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Inyectar variables de entorno secretas
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          echo "Conectando a la base de datos de producción..."
+          echo "Usando contraseña secreta inyectada desde GitHub Secrets."
+          # Aquí iría tu script real, como por ejemplo:
+          # ./script-despliegue.sh --password $DB_PASSWORD

@@ -1,0 +1,13 @@
+name: CD 5 - Notificador de Estado
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Imprimir mensaje en el log
+        run: echo "Despliegue completado con éxito el $(date) por ${{ github.actor }}"

@@ -1,0 +1,14 @@
+name: CD 1 - El Botón de Despliegue Manual
+
+on:
+  workflow_dispatch:
+
+jobs:
+  despliegue-manual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Mensaje de confirmación
+        run: echo "Iniciando el despliegue manual solicitado por ${{ github.actor }}"

@@ -1,0 +1,28 @@
+name: CD 3 - Publicación de Versiones Oficiales (Releases)
+
+on:
+  push:
+    tags:
+      - 'v*' # Solo reacciona a tags que empiecen por "v"
+
+jobs:
+  crear-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+
+      - name: Generar WAR sin tests
+        run: mvn package -DskipTests -B
+
+      - name: Crear Release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/*.war
+          generate_release_notes: true

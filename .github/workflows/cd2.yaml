@@ -1,0 +1,29 @@
+name: CD 2 - El Almacén de Ejecutables
+
+on:
+  push:
+    branches:
+      - main # O master, dependiendo de tu rama principal
+
+jobs:
+  empaquetar-war:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+          cache: 'maven'
+
+      - name: Generar WAR sin ejecutar tests
+        run: mvn package -DskipTests -B
+
+      - name: Subir ejecutable WAR a la sección Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-app-ejecutable
+          path: target/*.war
